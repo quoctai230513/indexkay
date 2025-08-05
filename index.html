@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trang chính</title>
+  <style>
+    body {
+      background-color: #000;
+      color: white;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: bold;
+    }
+    .section-title {
+      color: gray;
+      font-size: 14px;
+      margin: 25px 0 10px;
+    }
+    .card {
+      background-color: #1c1c1e;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17px;
+      margin: 10px 0;
+    }
+    .card-row span {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toggle {
+      width: 45px;
+      height: 26px;
+      background-color: #444;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .toggle::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: white;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: left 0.3s ease;
+    }
+    .toggle.active {
+      background-color: #0a84ff;
+    }
+    .toggle.active::after {
+      left: 21px;
+    }
+    .hidden {
+      display: none;
+    }
+    input[type="file"] {
+      color: white;
+      margin-top: 10px;
+    }
+    a { text-decoration: none; color: inherit; }
+  </style>
+</head>
+<body>
+
+  <h1>Trang chính</h1>
+
+  <div class="section-title">KayRiuLai</div>
+  <div class="card">
+    <div class="card-row" style="flex-direction: column; align-items: flex-start;">
+      <span>👤 <strong>KayRiuLai</strong></span>
+      <span style="color:gray;">App Của Tao</span>
+    </div>
+  </div>
+
+  <div class="section-title">CÀI ĐẶT</div>
+  <div class="card">
+    <div class="card-row">
+      <span>Cập nhật phần mềm</span>
+      <div class="toggle" id="updateToggle"></div>
+    </div>
+    <div class="card-row">
+      <span>✈️ Chế độ Root</span>
+      <div class="toggle" id="rootToggle"></div>
+    </div>
+  </div>
+
+  <div id="rootSettings" class="hidden">
+    <div class="section-title">CÀI ĐẶT ROOT</div>
+    <div class="card-row" style="color: #0a84ff;">
+      <span>📁 Cập Nhật Tệp Tin</span>
+      <input type="file" id="fileInput" />
+    </div>
+  </div>
+
+  <div class="section-title">THÔNG BÁO</div>
+  <div class="card">
+    <a href="https://www.tiktok.com/@obiiyeuemm" target="_blank">
+      <div class="card-row">
+        <span>🔔 Cài đặt Thông báo</span>
+        <span>›</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="section-title">LƯU Ý</div>
+  <div class="card" style="color: gray; font-size: 14px;">
+    Yêu cầu bật Root để khởi động các chức năng có trong ứng dụng
+  </div>
+
+  <script>
+    const rootToggle = document.getElementById("rootToggle");
+    const updateToggle = document.getElementById("updateToggle");
+    const rootSettings = document.getElementById("rootSettings");
+
+    rootToggle.addEventListener("click", () => {
+      rootToggle.classList.toggle("active");
+      rootSettings.classList.toggle("hidden");
+    });
+
+    updateToggle.addEventListener("click", () => {
+      updateToggle.classList.toggle("active");
+    });
+  </script>
+
+</body>
+</html>
